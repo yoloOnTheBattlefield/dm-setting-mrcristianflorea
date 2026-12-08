@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
+import CallRecordingsCard from "@/components/leads/CallRecordingsCard";
 import { formatShortDate, formatAbsoluteDateTime, timeAgo, daysBetween, leadDisplayName } from "@/lib/formatters";
 import { normalizePlatform, getProfileUrl, getHandleDisplay, getPlatformIcon, getPlatformLabel } from "@/lib/platform";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
@@ -1147,10 +1148,12 @@ export default function LeadDetail() {
               </CardContent>
             </Card>
 
-
             <AgentContactCard lead={lead} />
 
             <LeadCalls lead={lead} />
+
+            {/* Fathom call recordings — hidden until one is attached */}
+            <CallRecordingsCard leadId={lead._id} />
 
             {/* Tasks */}
             <Card>

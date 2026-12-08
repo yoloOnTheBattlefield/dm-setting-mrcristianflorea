@@ -30,6 +30,12 @@ vi.mock("@/hooks/useZernio", () => ({
   useDisconnectZernio: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 
+vi.mock("@/hooks/useFathom", () => ({
+  useFathomStatus: () => ({ data: { connected: false, recordings_attached: 0 }, isLoading: false }),
+  useConnectFathom: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useDisconnectFathom: () => ({ mutateAsync: vi.fn(), isPending: false }),
+}));
+
 vi.mock("@/hooks/useTracking", () => ({
   useTrackingSettings: () => ({ data: { tracking_enabled: false } }),
   useUpdateTrackingSettings: () => ({ mutate: vi.fn(), isPending: false }),
@@ -93,11 +99,11 @@ describe("Integrations — Status badges", () => {
     expect(screen.getByText("Disabled")).toBeInTheDocument();
   });
 
-  it("shows 'Not Connected' badges for Cal.com, Calendly, Instagram, Stripe, Telegram, and Zernio", () => {
+  it("shows 'Not Connected' badges for Cal.com, Calendly, Instagram, Stripe, Telegram, Zernio, and Fathom", () => {
     renderIntegrations();
 
     const notConnected = screen.getAllByText("Not Connected");
-    expect(notConnected.length).toBe(6);
+    expect(notConnected.length).toBe(7);
   });
 
   it("shows 'Ready' badge for ManyChat when API key exists", () => {

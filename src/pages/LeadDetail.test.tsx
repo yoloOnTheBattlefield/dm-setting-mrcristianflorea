@@ -24,6 +24,10 @@ vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({ user: mockUser }),
 }));
 
+vi.mock("@/hooks/useFathom", () => ({
+  useLeadRecordings: () => ({ data: [], isLoading: false }),
+}));
+
 vi.mock("@/hooks/useLeadNotes", () => ({
   useLeadNotes: () => ({ data: [] }),
   useCreateLeadNote: () => ({ mutate: vi.fn(), isPending: false }),

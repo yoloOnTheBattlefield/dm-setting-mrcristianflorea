@@ -23,6 +23,7 @@ import TrackingCard from "@/components/integrations/TrackingCard";
 import ConnectionsSection from "@/components/integrations/ConnectionsSection";
 import CalendlyTokenModal from "@/components/integrations/CalendlyTokenModal";
 import ZernioCard from "@/components/integrations/ZernioCard";
+import FathomCard from "@/components/integrations/FathomCard";
 
 const ACCOUNTS_API_URL = `${API_URL}/accounts`;
 
@@ -604,6 +605,7 @@ export default function Integrations() {
       {/* ── Zernio (alternative Instagram provider) ── */}
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <ZernioCard />
+        <FathomCard />
       </section>
 
       {/* Calendly Token Modal */}
