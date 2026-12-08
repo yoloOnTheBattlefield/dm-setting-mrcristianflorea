@@ -16,8 +16,6 @@ const metrics = {
   repliedRate: 50,
   linkSentCount: 30,
   linkSentRate: 30,
-  linkClickedCount: 20,
-  linkClickedRate: 66.7,
   bookedCount: 10,
   bookingRate: 33.3,
   ghostedCount: 5,

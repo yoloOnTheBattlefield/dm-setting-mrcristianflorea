@@ -154,8 +154,6 @@ export interface FunnelMetrics {
   repliedRate?: number;
   linkSentCount: number;
   linkSentRate: number;
-  linkClickedCount: number;
-  linkClickedRate: number;
   bookedCount: number;
   bookingRate: number;
   ghostedCount: number;
